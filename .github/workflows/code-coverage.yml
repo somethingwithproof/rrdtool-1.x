@@ -37,7 +37,12 @@ jobs:
     - name: Test bindings
       run: |
         (cd bindings/perl-shared && make test)
-        (cd bindings/python && sudo chown -R $USER . && python setup.py test)
+        (
+          cd bindings/python
+          sudo chown -R "$USER" .
+          python3 setup.py build_ext --inplace
+          LD_LIBRARY_PATH="../../src/.libs:${LD_LIBRARY_PATH:-}" python3 -m unittest discover -s tests
+        )
     - name: Run "rrdcached-tcp"
       run: |
         make check TESTS_STYLE="rrdcached-tcp"
