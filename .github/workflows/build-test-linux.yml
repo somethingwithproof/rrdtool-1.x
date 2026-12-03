@@ -34,7 +34,7 @@ jobs:
     - name: Test bindings
       run: |
         (cd bindings/perl-shared && make test)
-        (cd bindings/python && sudo chown -R $USER . && python setup.py test)
+        (cd bindings/python && sudo chown -R $USER . && python setup.py build_ext --inplace && LD_LIBRARY_PATH="$PWD/../../src/.libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" python -m unittest discover -v -s tests -t .)
     - name: Run "rrdcached-tcp"
       continue-on-error: true
       run: |
