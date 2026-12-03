@@ -17,7 +17,7 @@ jobs:
       contents: write
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
     - name: Get Version
       id: get_version
@@ -34,7 +34,7 @@ jobs:
         make dist
         perl -077 -ne '/^(.+?\n.+?\n.+?)\nRRDtool/s && print $1' CHANGES > releasenotes
     - name: Create Release
-      uses: ncipollo/release-action@v1
+      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
       with:
         artifacts: "rrdtool-${{ steps.get_version.outputs.version }}.tar.gz"
         artifactContentType: "application/tar+gzip"

@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
     - name: Install dependencies
       run: |
@@ -34,14 +34,14 @@ jobs:
     - name: Test bindings
       run: |
         (cd bindings/perl-shared && make test)
-        (cd bindings/python && sudo chown -R $USER . && python setup.py test)
+        (cd bindings/python && sudo chown -R $USER . && python setup.py build_ext --inplace && LD_LIBRARY_PATH="$PWD/../../src/.libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" python -m unittest discover -v -s tests -t .)
     - name: Run "rrdcached-tcp"
       continue-on-error: true
       run: |
         make check TESTS_STYLE="rrdcached-tcp"
     - name: Upload rrdcached-tcp test-suite.log
       if: ${{ failure() }}
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
       with:
         name: rrdcached-tcp_test-suite.log
         path: tests/test-suite.log
@@ -57,7 +57,7 @@ jobs:
         podchecker doc/*.pod
     - name: Upload valgrind test-suite.log
       if: ${{ failure() }}
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
       with:
         name: valgrind_test-suite.log
         path: tests/test-suite.log
